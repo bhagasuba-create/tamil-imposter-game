@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IMPOSTER — Tamil Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Decor -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="url(#goldGrad)" stroke-width="2" />
+            <path
+              d="M18 6L21.5 14.5L30 18L21.5 21.5L18 30L14.5 21.5L6 18L14.5 14.5L18 6Z"
+              fill="url(#goldGrad)"
+              fill-opacity="0.22"
+              stroke="url(#goldGrad)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <circle cx="18" cy="18" r="3" fill="#f5b942" />
+            <defs>
+              <linearGradient id="goldGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffd166" />
+                <stop offset="1" stop-color="#e76f51" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">IMPOSTER</span>
+          <span class="brand-sub">தமிழ் பதிப்பு · TAMIL EDITION</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="step-pills" aria-label="Game Pages">
+          <span class="step-pill active" data-step="1" title="Page 1: Setup">1</span>
+          <span class="step-pill" data-step="2" title="Page 2: Pass Phone">2</span>
+          <span class="step-pill" data-step="3" title="Page 3: Reveal">3</span>
+          <span class="step-pill" data-step="4" title="Page 4: Next Round">4</span>
+        </div>
+
+        <button
+          type="button"
+          id="btn-sound"
+          class="icon-btn"
+          aria-label="Toggle sound effects"
+          title="Sound On"
+        >
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" stroke-linecap="round" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
+            <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round" />
+            <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================
+         PAGE 1 & PAGE 4: SETUP / NEXT ROUND SETUP
+         ====================================================== -->
+    <main id="page-setup" class="page active">
+      <div class="page-intro">
+        <div id="setup-badge" class="badge badge-gold">PAGE 1 · GAME SETUP</div>
+        <h1 id="setup-heading" class="page-title">Set Up Your Squad</h1>
+        <p id="setup-subtitle" class="page-desc">
+          Pick players, imposters, and categories. Every player gets a word — imposters get a closely related word without knowing!
+        </p>
+      </div>
+
+      <section class="glass-card setup-counters">
+        <!-- Number of Players -->
+        <div class="counter-block">
+          <div class="counter-label-group">
+            <span class="counter-label">Players</span>
+            <span class="counter-hint">Min 3 · Max 20</span>
+          </div>
+          <div class="stepper">
+            <button type="button" id="btn-players-dec" class="stepper-btn" aria-label="Decrease players">−</button>
+            <span id="players-count-display" class="stepper-value">7</span>
+            <button type="button" id="btn-players-inc" class="stepper-btn" aria-label="Increase players">+</button>
+          </div>
+        </div>
+
+        <div class="divider-vertical" aria-hidden="true"></div>
+
+        <!-- Number of Imposters -->
+        <div class="counter-block">
+          <div class="counter-label-group">
+            <span class="counter-label">Imposters</span>
+            <span id="imposter-hint" class="counter-hint">5 crew · 2 imposters</span>
+          </div>
+          <div class="stepper stepper-crimson">
+            <button type="button" id="btn-imposters-dec" class="stepper-btn" aria-label="Decrease imposters">−</button>
+            <span id="imposters-count-display" class="stepper-value">2</span>
+            <button type="button" id="btn-imposters-inc" class="stepper-btn" aria-label="Increase imposters">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Player Names -->
+      <section class="glass-card">
+        <div class="section-header">
+          <h2 class="section-title">Player Names</h2>
+          <button type="button" id="btn-clear-names" class="text-btn">Clear Names</button>
+        </div>
+        <div id="players-grid" class="players-grid"></div>
+      </section>
+
+      <!-- Categories (Only category names shown, multi-select enabled) -->
+      <section class="glass-card">
+        <div class="section-header">
+          <h2 class="section-title">Categories</h2>
+          <span id="category-selected-count" class="section-meta">All Selected</span>
+        </div>
+
+        <div id="categories-grid" class="categories-grid" role="group" aria-label="Categories">
+          <button type="button" class="category-chip active" data-category="Tamil Nadu">
+            <span class="chip-check" aria-hidden="true">✓</span>
+            <span class="chip-name">Tamil Nadu</span>
+          </button>
+          <button type="button" class="category-chip active" data-category="Kollywood">
+            <span class="chip-check" aria-hidden="true">✓</span>
+            <span class="chip-name">Kollywood</span>
+          </button>
+          <button type="button" class="category-chip active" data-category="Tamil">
+            <span class="chip-check" aria-hidden="true">✓</span>
+            <span class="chip-name">Tamil</span>
+          </button>
+          <button type="button" class="category-chip active" data-category="Clg">
+            <span class="chip-check" aria-hidden="true">✓</span>
+            <span class="chip-name">Clg</span>
+          </button>
+          <button type="button" class="category-chip category-chip-mix active" data-category="MIX">
+            <span class="chip-check" aria-hidden="true">✓</span>
+            <span class="chip-name">MIX</span>
+          </button>
+        </div>
+        <p id="category-error" class="form-error hidden">Select at least one category to start.</p>
+      </section>
+
+      <!-- Setup Actions (Page 1 shows Start; Page 4 shows Start + New Game) -->
+      <div id="setup-actions" class="action-bar">
+        <button type="button" id="btn-new-game" class="btn btn-secondary hidden">
+          New Game
+        </button>
+        <button type="button" id="btn-start-game" class="btn btn-primary btn-lg">
+          <span>Start Game</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- ======================================================
+         PAGE 2: PASS THE PHONE (SECRET WORD REVEAL)
+         ====================================================== -->
+    <main id="page-pass" class="page">
+      <div class="pass-topbar">
+        <div class="badge badge-gold">PAGE 2 · PASS THE PHONE</div>
+        <div id="pass-progress-text" class="pass-counter">Player 1 of 7</div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="pass-progress-fill" class="progress-fill" style="width: 14%"></div>
+      </div>
+
+      <div class="pass-stage">
+        <!-- Privacy Shield (Before Reveal) -->
+        <div id="pass-shield-card" class="glass-card pass-card">
+          <div class="shield-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="13" y="5" width="22" height="38" rx="4" stroke="#f5b942" stroke-width="2.2" />
+              <line x1="21" y1="38" x2="27" y2="38" stroke="#f5b942" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="24" cy="21" r="5" stroke="#ffd166" stroke-width="2" />
+              <path d="M17 31c1.8-3 4.2-4.5 7-4.5s5.2 1.5 7 4.5" stroke="#ffd166" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="pass-prompt">Pass the phone to</p>
+          <h2 id="pass-player-name" class="pass-player-name">Player 1</h2>
+          <p class="pass-warning">Make sure no one else can see the screen</p>
+
+          <button type="button" id="btn-reveal-word" class="btn btn-primary btn-lg btn-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Tap to Reveal Word</span>
+          </button>
+        </div>
+
+        <!-- Word Revealed Card (Identical for Crew & Imposters) -->
+        <div id="pass-word-card" class="glass-card pass-card word-revealed-card hidden">
+          <div class="word-player-tag">
+            <span id="revealed-player-name">Player 1</span>
+          </div>
+          <p class="word-caption">YOUR SECRET WORD</p>
+          <div class="secret-word-box">
+            <div id="secret-word-text" class="secret-word">Joseph Vijay</div>
+          </div>
+          <p class="word-reminder">
+            Remember your word carefully. Give clever clues without saying the word directly!
+          </p>
+
+          <button type="button" id="btn-next-player" class="btn btn-gold-outline btn-lg btn-full">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" stroke-linecap="round" />
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" stroke-linecap="round" />
+              <line x1="1" y1="1" x2="23" y2="23" stroke-linecap="round" />
+            </svg>
+            <span id="next-player-btn-label">Hide &amp; Pass to Next Player</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pass-footer">
+        <button type="button" id="btn-abort-to-setup" class="text-btn">← Back to Setup</button>
+      </div>
+    </main>
+
+    <!-- ======================================================
+         PAGE 3: DISCUSSION & REVEAL IMPOSTERS
+         ====================================================== -->
+    <main id="page-reveal" class="page">
+      <div class="page-intro">
+        <div class="badge badge-crimson">PAGE 3 · IMPOSTER REVEAL</div>
+        <h1 id="reveal-heading" class="page-title">Who Is the Imposter?</h1>
+        <p id="reveal-subtitle" class="page-desc">
+          Everyone has seen their word. Discuss, give clues, and tap players below to mark suspects before revealing!
+        </p>
+      </div>
+
+      <!-- Phase 3A: Discussion & Suspect Marking -->
+      <div id="reveal-discussion-phase">
+        <section class="glass-card timer-card">
+          <div class="timer-info">
+            <span class="timer-label">Discussion Timer</span>
+            <span id="discussion-timer" class="timer-clock">00:00</span>
+          </div>
+          <div class="timer-controls">
+            <button type="button" id="btn-timer-toggle" class="btn btn-small btn-secondary">Pause</button>
+            <button type="button" id="btn-timer-reset" class="btn btn-small btn-ghost">Reset</button>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-header">
+            <h2 class="section-title">Suspect Board</h2>
+            <span class="section-meta">Tap to mark suspects</span>
+          </div>
+          <div id="suspect-grid" class="suspect-grid"></div>
+        </section>
+
+        <div class="action-bar">
+          <button type="button" id="btn-reveal-imposters" class="btn btn-crimson btn-lg btn-full">
+            <span>Reveal Imposters</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Phase 3B: Revealed Imposters & Words -->
+      <div id="reveal-results-phase" class="hidden">
+        <section class="glass-card reveal-banner-card">
+          <div class="reveal-category-pill">
+            Category: <strong id="revealed-category-name">Kollywood</strong>
+          </div>
+
+          <div class="word-comparison">
+            <div class="word-compare-box crew-box">
+              <span class="compare-label">MAJORITY WORD</span>
+              <span id="revealed-crew-word" class="compare-word">Joseph Vijay</span>
+            </div>
+            <div class="vs-divider" aria-hidden="true">VS</div>
+            <div class="word-compare-box imposter-box">
+              <span class="compare-label">IMPOSTER WORD</span>
+              <span id="revealed-imposter-word" class="compare-word">Rajinikanth</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-header">
+            <h2 class="section-title imposter-title">Imposters Revealed</h2>
+            <span id="revealed-imposter-count" class="section-meta">2 Imposters</span>
+          </div>
+          <div id="revealed-imposters-list" class="revealed-players-list"></div>
+
+          <div class="section-header crew-header">
+            <h2 class="section-title crew-title">Crewmates</h2>
+            <span id="revealed-crew-count" class="section-meta">5 Crewmates</span>
+          </div>
+          <div id="revealed-crew-list" class="revealed-players-list"></div>
+        </section>
+
+        <div class="action-bar">
+          <button type="button" id="btn-go-page4" class="btn btn-primary btn-lg btn-full">
+            <span>Next Round</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script defer src="data/words.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
